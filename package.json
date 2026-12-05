@@ -20,16 +20,16 @@
     "dependencies": {
         "@dcc-bs/common-ui.bs.js": "2.2.5",
         "@dcc-bs/dependency-injection.bs.js": "0.0.20",
-        "@formkit/i18n": "2.5.0",
-        "@formkit/nuxt": "2.5.0",
+        "@formkit/i18n": "2.10.0",
+        "@formkit/nuxt": "2.10.0",
         "@libsql/client": "0.18.0",
         "@nuxt/ui": "^4.0.0",
-        "@nuxtjs/i18n": "10.6.0",
-        "@nuxtjs/mdc": "0.23.3",
+        "@nuxtjs/i18n": "10.7.0",
+        "@nuxtjs/mdc": "0.23.4",
         "@types/better-sqlite3": "^9.0.0",
         "@varlock/proton-pass-plugin": "^2.0.0",
         "@varlock/vite-integration": "^1.1.0",
-        "baseline-browser-mapping": "2.11.37",
+        "baseline-browser-mapping": "2.11.40",
         "better-sqlite3": "13.2.0",
         "caniuse-lite": "^1.0.30001791",
         "date-fns": "^4.1.0",
@@ -40,20 +40,20 @@
         "ics": "^3.8.1",
         "maska": "^3.2.0",
         "motion-v": "^2.0.0",
-        "nodemailer": "10.6.0",
-        "nuxt": "4.6.4",
+        "nodemailer": "10.6.1",
+        "nuxt": "4.7.0",
         "pino": "^10.3.1",
         "uuid": "14.0.3",
         "varlock": "1.25.0",
         "vue": "^3.5.44",
-        "vue-router": "5.5.1",
+        "vue-router": "5.5.3",
         "zod": "^4.1.11"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.8",
-        "@iconify-json/lucide": "1.2.155",
-        "@nuxt/fonts": "1.2.0",
-        "@types/bun": "1.4.4",
+        "@biomejs/biome": "2.6.9",
+        "@iconify-json/lucide": "1.2.161",
+        "@nuxt/fonts": "1.2.1",
+        "@types/bun": "1.4.5",
         "@types/nodemailer": "8.0.2",
         "drizzle-kit": "^0.31.5",
         "jiti": "^2.6.1",
@@ -63,6 +63,6 @@
     "overrides": {
         "markdown-it": "15.0.3",
         "node-forge": "1.4.3",
-        "@nuxt/schema": "4.6.4"
+        "@nuxt/schema": "4.7.0"
     }
 }
