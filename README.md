@@ -42,63 +42,63 @@ The client-side application communicates with the backend API (also part of the 
 The `app/` directory contains all the client-side code, organized to promote modularity and maintainability.
 
 - **`components/`**: Reusable Vue components.
-  - **`admin/`**: Components for the admin dashboard:
-    - `AdminCourseCard.vue`, `AdminCourseForm.vue` — Course management.
-    - `AdminSessionCard.vue`, `AdminSessionForm.vue` — Session management.
-    - `AdminLessonCard.vue`, `AdminLessonForm.vue` — Lesson management.
-    - `AdminUserCard.vue`, `AdminUserForm.vue` — User management.
-    - `AdminRegistrationsCard.vue` — Registration overview.
-    - `AdminHeader.vue` — Admin navigation header.
-    - `FormEditor.vue` — Custom registration form editor.
-    - `NotifyConfirmModal.vue` — Confirmation modal for session notifications.
-    - **Shared Components**: `DateTime.vue`, `ErrorView.vue`, `LoadingView.vue`, `NavigationMenu.vue`, `SessionView.vue` (handles registration/unregistration).
+    - **`admin/`**: Components for the admin dashboard:
+        - `AdminCourseCard.vue`, `AdminCourseForm.vue` — Course management.
+        - `AdminSessionCard.vue`, `AdminSessionForm.vue` — Session management.
+        - `AdminLessonCard.vue`, `AdminLessonForm.vue` — Lesson management.
+        - `AdminUserCard.vue`, `AdminUserForm.vue` — User management.
+        - `AdminRegistrationsCard.vue` — Registration overview.
+        - `AdminHeader.vue` — Admin navigation header.
+        - `FormEditor.vue` — Custom registration form editor.
+        - `NotifyConfirmModal.vue` — Confirmation modal for session notifications.
+        - **Shared Components**: `DateTime.vue`, `ErrorView.vue`, `LoadingView.vue`, `NavigationMenu.vue`, `SessionView.vue` (handles registration/unregistration).
 - **`composables/`**: Vue composables for state management and logic reuse (`courses.composable.ts`, `sessions.composable.ts`, `me.composable.ts`, `users.composable.ts`, `useApiFetch.composable.ts`).
 - **`layouts/`**: Different page structures.
-  - `default.vue`: Standard layout for public pages.
-    - `admin.vue`: Admin layout with role-based access control (checks `isAdmin` via `fetchMe()`).
-    - `auth.vue`: Pass-through layout wrapper (slot only) for authentication pages provided by the `nuxt-layers/auth` layer.
+    - `default.vue`: Standard layout for public pages.
+        - `admin.vue`: Admin layout with role-based access control (checks `isAdmin` via `fetchMe()`).
+        - `auth.vue`: Pass-through layout wrapper (slot only) for authentication pages provided by the `nuxt-layers/auth` layer.
 - **`pages/`**: File-based routing.
-  - **Public/User-Facing Pages**:
-    - `index.vue`: Homepage with course listing, search, and filtering.
-    - `courses/[id].vue`: Course detail page with session information.
-    - `courses/[courseId]/[sessionId].vue`: Session detail page.
-    - `me.vue`: User profile/dashboard showing registrations and upcoming sessions.
-    - **Auth Pages** (provided by `nuxt-layers/auth` layer, not in `app/pages/`):
-      - Sign-in page is handled by the remote auth layer.
-        - **Admin Pages (`/admin/`)**:
-          - `index.vue`: Admin dashboard with statistics and quick actions.
-            - `users.vue`: User management.
-            - `courses/`: Course management (create, edit, list).
-            - `courses/[id]/sessions/`: Session management for a course.
-            - `courses/[id]/sessions/[sessionId]/notify.vue`: Send notifications to registered users.
+    - **Public/User-Facing Pages**:
+        - `index.vue`: Homepage with course listing, search, and filtering.
+        - `courses/[id].vue`: Course detail page with session information.
+        - `courses/[courseId]/[sessionId].vue`: Session detail page.
+        - `me.vue`: User profile/dashboard showing registrations and upcoming sessions.
+        - **Auth Pages** (provided by `nuxt-layers/auth` layer, not in `app/pages/`):
+            - Sign-in page is handled by the remote auth layer.
+                - **Admin Pages (`/admin/`)**:
+                    - `index.vue`: Admin dashboard with statistics and quick actions.
+                        - `users.vue`: User management.
+                        - `courses/`: Course management (create, edit, list).
+                        - `courses/[id]/sessions/`: Session management for a course.
+                        - `courses/[id]/sessions/[sessionId]/notify.vue`: Send notifications to registered users.
 - **`types/`**: TypeScript type definitions.
 - **`utils/`**: Client-side utility functions (e.g., `course.utils.ts`, `dateFormat.utils.ts.ts`).
 
 #### Key Features and Functionality
 
 - **User Interface (UI)**:
-  - **Design System**: Built using `@nuxt/ui` v4 components styled with TailwindCSS.
-    - **Responsive Design**: Fully responsive for an optimal experience on all devices.
-    - **Animations**: Uses `motion-v` for smooth UI animations.
+    - **Design System**: Built using `@nuxt/ui` v4 components styled with TailwindCSS.
+        - **Responsive Design**: Fully responsive for an optimal experience on all devices.
+        - **Animations**: Uses `motion-v` for smooth UI animations.
 - **Internationalization (i18n)**:
-  - **Setup**: Handled by `@nuxtjs/i18n`.
-    - **Locales**: Translation files in `i18n/locales/` (`en.json`, `de.json`). Default is German.
-    - **Usage**: `useI18n()` composable for translations.
+    - **Setup**: Handled by `@nuxtjs/i18n`.
+        - **Locales**: Translation files in `i18n/locales/` (`en.json`, `de.json`). Default is German.
+        - **Usage**: `useI18n()` composable for translations.
 - **Authentication & Authorization**:
-  - **Authorization**: Client-side route protection in `admin.vue` layout.
-    - **User State**: `useMe` composable for managing authenticated user's state.
+    - **Authorization**: Client-side route protection in `admin.vue` layout.
+        - **User State**: `useMe` composable for managing authenticated user's state.
 - **Data Fetching & State Management**:
-  - **Composables**: Data fetching logic encapsulated in composables (`useCourses`, `useCourse`, `useSession`, `useSetSession`, `useMe`, `useUsers`).
-    - **State**: Managed via reactive references (`ref`, `computed`) and Nuxt's `useState`.
-    - **API Interaction**: `useSchemaFetch`/`fetchWithSchema` composables (from `useApiFetch.composable.ts`) for schema-validated API calls, or direct `useFetch`/`$fetch` for unvalidated calls.
+    - **Composables**: Data fetching logic encapsulated in composables (`useCourses`, `useCourse`, `useSession`, `useSetSession`, `useMe`, `useUsers`).
+        - **State**: Managed via reactive references (`ref`, `computed`) and Nuxt's `useState`.
+        - **API Interaction**: `useSchemaFetch`/`fetchWithSchema` composables (from `useApiFetch.composable.ts`) for schema-validated API calls, or direct `useFetch`/`$fetch` for unvalidated calls.
 - **Forms**:
-  - **Form Building**: Using `@formkit/nuxt` and `@nuxt/ui`.
-    - **Validation**: Zod schemas for form data validation.
-    - **Input Masking**: `maska` for formatted input fields.
-    - **Dynamic Forms**: `FormEditor.vue` allows admins to create custom JSON schema-based registration forms.
+    - **Form Building**: Using `@formkit/nuxt` and `@nuxt/ui`.
+        - **Validation**: Zod schemas for form data validation.
+        - **Input Masking**: `maska` for formatted input fields.
+        - **Dynamic Forms**: `FormEditor.vue` allows admins to create custom JSON schema-based registration forms.
 - **Navigation**:
-  - **Component**: `NavigationMenu.vue` for primary links.
-    - **Routing**: Nuxt's file-based routing. Programmatic navigation with `useRouter()` and `navigateTo()`.
+    - **Component**: `NavigationMenu.vue` for primary links.
+        - **Routing**: Nuxt's file-based routing. Programmatic navigation with `useRouter()` and `navigateTo()`.
 
 ### User Workflows
 
@@ -251,15 +251,15 @@ Some templates receive additional variables:
 1. Create a new file in `server/templates/` (e.g., `server/templates/my-template.ts`).
 2. Export two strings: `myTemplateHtml` and `myTemplateText` using Handlebars syntax. Reuse the shared partials:
 
-   ```typescript
-   import { courseDetailsHtml, courseDetailsText, signatureHtml, signatureText } from "./partials/course-details";
-   export { courseDetailsHtml, courseDetailsText, signatureHtml, signatureText };
-   export const myTemplateHtml = `...{{> courseDetailsHtml}}...{{> signatureHtml}}...`;
-   export const myTemplateText = `...{{> courseDetailsText}}...{{> signatureText}}...`;
-   ```
+    ```typescript
+    import { courseDetailsHtml, courseDetailsText, signatureHtml, signatureText } from "./partials/course-details";
+    export { courseDetailsHtml, courseDetailsText, signatureHtml, signatureText };
+    export const myTemplateHtml = `...{{> courseDetailsHtml}}...{{> signatureHtml}}...`;
+    export const myTemplateText = `...{{> courseDetailsText}}...{{> signatureText}}...`;
+    ```
 3. Register the template in `server/utils/template.utils.ts`:
-   - Add the new template name to the `TemplateName` union type.
-   - Import and add the HTML/text sources to the `templateSources` record.
+    - Add the new template name to the `TemplateName` union type.
+    - Import and add the HTML/text sources to the `templateSources` record.
 4. Call `renderTemplate("my-template", context)` from `server/utils/mail.utils.ts` in a new or existing send function.
 5. If the template uses new context variables, extend the `extras` parameter in `buildCourseContext()`.
 

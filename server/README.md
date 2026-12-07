@@ -108,8 +108,8 @@ The API endpoints are defined below with their respective input and output schem
     -   **Parameters:**
         -   `id` (path, required, string): The ID of the course.
             - **Responses:**
-              - `200 OK`: A `Course` object.
-              - `404 Not Found`: If the course is not found.
+                - `200 OK`: A `Course` object.
+                - `404 Not Found`: If the course is not found.
 -   **PATCH**
     -   **Description:** Partially update an existing course. Requires admin privileges.
     -   **Parameters:**
@@ -131,8 +131,8 @@ The API endpoints are defined below with their respective input and output schem
     -   **Parameters:**
         -   `id` (path, required, string): The ID of the course.
             - **Responses:**
-              - `200 OK`: The deleted `Course` object.
-              - `404 Not Found`: If the course is not found.
+                - `200 OK`: The deleted `Course` object.
+                - `404 Not Found`: If the course is not found.
 
 ### `/api/courses/{id}/sessions`
 
@@ -141,7 +141,7 @@ The API endpoints are defined below with their respective input and output schem
     -   **Parameters:**
         -   `id` (path, required, string): The ID of the course.
             - **Responses:**
-              - `200 OK`: An array of `Session` objects (without `ics_file`).
+                - `200 OK`: An array of `Session` objects (without `ics_file`).
 
             ```json
             [
@@ -175,10 +175,10 @@ The API endpoints are defined below with their respective input and output schem
     -   **Parameters:**
         -   `id` (path, required, string): The ID of the course.
             - **Request Body (`multipart/form-data`):**
-              - `location` (string, optional): The location of the session.
-              - `teams_link` (string, optional): The Microsoft Teams link for the session.
-              - `ics_file` (file, optional): The ICS calendar file for the session. * **Responses:**
-              - `200 OK`: The newly created `Session` object.
+                - `location` (string, optional): The location of the session.
+                - `teams_link` (string, optional): The Microsoft Teams link for the session.
+                - `ics_file` (file, optional): The ICS calendar file for the session. * **Responses:**
+                - `200 OK`: The newly created `Session` object.
 
 ### `/api/courses/{id}/sessions/{sessionId}`
 
@@ -376,7 +376,7 @@ The API endpoints are defined below with their respective input and output schem
     -   **Query Parameters:**
         -   `withRegistrations` (boolean, optional): If `true`, includes user registrations. Default is `false`.
             - **Responses:**
-              - `200 OK`: An array of `User` objects.
+                - `200 OK`: An array of `User` objects.
 
             ```json
             [
@@ -430,8 +430,8 @@ The API endpoints are defined below with their respective input and output schem
     -   **Parameters:**
         -   `email` (path, required, string): The email of the user.
             - **Responses:**
-              - `200 OK`: A `User` object.
-              - `400 Bad Request`: If email is not provided.
+                - `200 OK`: A `User` object.
+                - `400 Bad Request`: If email is not provided.
 -   **PATCH**
     -   **Description:** Update a user's admin status. Requires admin privileges. A user cannot change their own admin status.
     -   **Parameters:**
@@ -666,7 +666,7 @@ Uses SQLite database for persistent storage. The database location is configured
 
 - **Default:** SQLite database.
 - **Environment Variable:**
-  - `DATABASE_URL`: Path or URL to the database (e.g., `data/coursebooker.db` for local SQLite).
+    - `DATABASE_URL`: Path or URL to the database (e.g., `data/coursebooker.db` for local SQLite).
 
 **Database Features:**
 
